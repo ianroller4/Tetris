@@ -5,6 +5,8 @@
 #endif
 
 void playTetris() {
+    GameModel model;
+    model.initBoardData();
 
     SetTargetFPS(60);
     {
@@ -14,7 +16,7 @@ void playTetris() {
         while (!WindowShouldClose())
         {
             BeginDrawing();
-            view.draw();
+            view.draw(model);
             EndDrawing();
         }
     }

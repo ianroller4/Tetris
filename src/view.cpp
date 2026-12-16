@@ -1,6 +1,6 @@
 #include "view.h"
 
-void View::draw() {
+void View::draw(GameModel& model) {
 	ClearBackground(DARKGRAY);
 }
 
