@@ -1,18 +1,22 @@
-#include "raylib.h"
+#include "view.h"
 
 #if defined(PLATFORM_WEB)
 #include <emscripten/emscripten.h>
 #endif
 
 void playTetris() {
-    InitWindow(800, 450, "raylib example - basic window");
 
-    while (!WindowShouldClose())
+    SetTargetFPS(60);
     {
-        BeginDrawing();
-        ClearBackground(RAYWHITE);
-        DrawText("Congrats! You created your first window!", 190, 200, 20, LIGHTGRAY);
-        EndDrawing();
+        InitWindow(View::windowW(), View::windowH(), "TETRIS");
+        View view;
+
+        while (!WindowShouldClose())
+        {
+            BeginDrawing();
+            view.draw();
+            EndDrawing();
+        }
     }
 
     CloseWindow();
