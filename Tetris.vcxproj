@@ -27,6 +27,7 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="src\block.h" />
     <ClInclude Include="src\model.h" />
     <ClInclude Include="src\view.h" />
   </ItemGroup>
