@@ -9,6 +9,10 @@ public:
 
 	void draw(GameModel& model);
 
+	void drawGameBoard(GameModel& model);
+
+	Rectangle getCellRect(int x, int y, float cellSize);
+
 	static int windowW();
 	static int windowH();
 };
