@@ -6,14 +6,32 @@ void View::draw(GameModel& model) {
 
 	// Draw Game Board
 	drawGameBoard(model);
+	
+	drawBlock(model.block);
+
+	drawGameLines(model);
 }
 
 void View::drawGameBoard(GameModel& model) {
 	for (int i = 0; i < model.gameBoard.size(); i++) {
 		for (int j = 0; j < model.gameBoard[i].size(); j++) {
 			DrawRectangleRec(getCellRect(i, j), blockColours[model.gameBoard[i][j]]);
+		}
+	}
+}
+
+void View::drawGameLines(GameModel& model) {
+	for (int i = 0; i < model.gameBoard.size(); i++) {
+		for (int j = 0; j < model.gameBoard[i].size(); j++) {
 			DrawRectangleLinesEx(getCellRect(i, j), 2, BLACK);
 		}
+	}
+}
+
+void View::drawBlock(Block block) {
+	std::vector<Position> tiles = block.cells[block.rotationState];
+	for (Position tile : tiles) {
+		DrawRectangleRec(getCellRect(tile.x, tile.y), blockColours[block.id]);
 	}
 }
 

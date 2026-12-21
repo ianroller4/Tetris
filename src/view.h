@@ -2,6 +2,9 @@
 
 #include "raylib.h"
 #include "model.h"
+#include "block.h"
+#include <vector>
+#include "position.h"
 
 class View {
 public:
@@ -17,6 +20,9 @@ public:
 
 	// Section Draws
 	void drawGameBoard(GameModel& model);
+	void drawGameLines(GameModel& model);
+	
+	void drawBlock(Block block);
 
 	// Drawing Helpers
 	Rectangle getCellRect(int x, int y);
