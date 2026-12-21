@@ -12,6 +12,7 @@ void playTetris() {
     {
         InitWindow(View::windowW(), View::windowH(), "TETRIS");
         View view;
+        view.initView();
 
         while (!WindowShouldClose())
         {
