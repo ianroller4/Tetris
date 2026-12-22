@@ -19,21 +19,21 @@ Block GameModel::getRandomBlock() {
 
 void GameModel::moveBlockLeft() {
 	block.move(-1, 0);
-	if (isBlockOutOfBounds()) {
+	if (isBlockOutOfBounds() || isBlockColliding()) {
 		block.move(1, 0);
 	}
 }
 
 void GameModel::moveBlockRight() {
 	block.move(1, 0);
-	if (isBlockOutOfBounds()) {
+	if (isBlockOutOfBounds() || isBlockColliding()) {
 		block.move(-1, 0);
 	}
 }
 
 void GameModel::moveBlockDown() {
 	block.move(0, 1);
-	if (isBlockOutOfBounds()) {
+	if (isBlockOutOfBounds() || isBlockColliding()) {
 		block.move(0, -1);
 		LockBlock();
 	}
@@ -93,12 +93,29 @@ bool GameModel::isBlockOutOfBoundsLeft() {
 	return false;
 }
 
+bool GameModel::isCellEmpty(int x, int y) {
+	if (gameBoard[x][y] == 0) {
+		return true;
+	}
+	return false;
+}
+
 void GameModel::progressiveDown() {
 	timeCounter++;
 	if (timeCounter == timeCountMax) {
 		timeCounter = 0;
 		moveBlockDown();
 	}
+}
+
+bool GameModel::isBlockColliding() {
+	std::vector<Position> tiles = block.getCellPositions();
+	for (Position tile : tiles) {
+		if (!isCellEmpty(tile.x, tile.y)) {
+			return true;
+		}
+	}
+	return false;
 }
 
 void GameModel::LockBlock() {

@@ -35,9 +35,11 @@ class GameModel {
 
 		void progressiveDown();
 
+		bool isCellEmpty(int x, int y);
+
 	private:
 		bool isCellOutOfBounds(int x, int y);
 		bool isBlockOutOfBoundsLeft();
-
+		bool isBlockColliding();
 		void LockBlock();
 };
