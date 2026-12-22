@@ -1,6 +1,7 @@
 #pragma once
 
 #include <vector>
+#include <random>
 #include "blocks.h"
 
 class GameModel {
@@ -12,8 +13,12 @@ class GameModel {
 		std::vector<std::vector<int>> gameBoard;
 
 		Block block = IBlock();
+		Block nextBlock;
+
+		std::vector<Block> blocks = { LBlock(), JBlock(), IBlock(), OBlock(), SBlock(), TBlock(), ZBlock() };
 
 		// Game Model Functions
 		void initBoardData();
+		Block getRandomBlock();
 	private:
 };

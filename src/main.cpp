@@ -1,4 +1,6 @@
 #include "view.h"
+#include "model.h"
+#include "controller.h"
 
 #if defined(PLATFORM_WEB)
 #include <emscripten/emscripten.h>
@@ -8,6 +10,8 @@ void playTetris() {
     GameModel model;
     model.initBoardData();
 
+    Controller controller;
+
     SetTargetFPS(60);
     {
         InitWindow(View::windowW(), View::windowH(), "TETRIS");
@@ -16,6 +20,7 @@ void playTetris() {
 
         while (!WindowShouldClose())
         {
+            controller.handleInput(model);
             BeginDrawing();
             view.draw(model);
             EndDrawing();

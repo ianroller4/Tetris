@@ -24,15 +24,15 @@ std::vector<Position> Block::getCellPositions() {
 }
 
 void Block::rotateLeft() {
-	rotationState--;
-	if (rotationState < 0) {
-		rotationState = 3;
+	rotationState++;
+	if (rotationState > 3) {
+		rotationState = 0;
 	}
 }
 
 void Block::rotateRight() {
-	rotationState++;
-	if (rotationState > 3) {
-		rotationState = 0;
+	rotationState--;
+	if (rotationState < 0) {
+		rotationState = 3;
 	}
 }
