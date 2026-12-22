@@ -17,6 +17,9 @@ class GameModel {
 
 		std::vector<Block> blocks = { LBlock(), JBlock(), IBlock(), OBlock(), SBlock(), TBlock(), ZBlock() };
 
+		int timeCounter = 0;
+		int timeCountMax = 60;
+
 		// Game Model Functions
 		void initBoardData();
 		Block getRandomBlock();
@@ -29,6 +32,8 @@ class GameModel {
 		void rotateBlockRight();
 
 		bool isBlockOutOfBounds();
+
+		void progressiveDown();
 
 	private:
 		bool isCellOutOfBounds(int x, int y);

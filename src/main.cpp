@@ -21,6 +21,7 @@ void playTetris() {
         while (!WindowShouldClose())
         {
             controller.handleInput(model);
+            model.progressiveDown();
             BeginDrawing();
             view.draw(model);
             EndDrawing();

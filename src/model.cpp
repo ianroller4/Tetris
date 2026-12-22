@@ -91,3 +91,11 @@ bool GameModel::isBlockOutOfBoundsLeft() {
 	}
 	return false;
 }
+
+void GameModel::progressiveDown() {
+	timeCounter++;
+	if (timeCounter == timeCountMax) {
+		timeCounter = 0;
+		moveBlockDown();
+	}
+}
