@@ -16,4 +16,7 @@ class Block {
 
 		void move(int x, int y);
 		std::vector<Position> getCellPositions();
+
+		void rotateLeft();
+		void rotateRight();
 };

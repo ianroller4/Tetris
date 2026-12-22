@@ -22,3 +22,17 @@ std::vector<Position> Block::getCellPositions() {
 
 	return movedTiles;
 }
+
+void Block::rotateLeft() {
+	rotationState--;
+	if (rotationState < 0) {
+		rotationState = 3;
+	}
+}
+
+void Block::rotateRight() {
+	rotationState++;
+	if (rotationState > 3) {
+		rotationState = 0;
+	}
+}
