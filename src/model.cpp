@@ -1,6 +1,7 @@
 #include "model.h"
 
 void GameModel::initBoardData() {
+	std::srand(static_cast<unsigned int>(std::time(nullptr)));
 	gameBoard.assign(B_WIDTH, std::vector<int>(B_HEIGHT, 0));
 	block = getRandomBlock();
 	nextBlock = getRandomBlock();
