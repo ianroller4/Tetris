@@ -37,10 +37,16 @@ class GameModel {
 
 		bool isCellEmpty(int x, int y);
 
+		int clearFullRows();
+
 	private:
 		bool isCellOutOfBounds(int x, int y);
 		bool isBlockOutOfBoundsLeft();
 		bool isBlockColliding();
 		bool isBlockCollidingLeft();
 		void LockBlock();
+		
+		bool isRowFull(int row);
+		void clearRow(int row);
+		void moveRowDown(int row, int numRows);
 };

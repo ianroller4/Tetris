@@ -129,4 +129,43 @@ void GameModel::LockBlock() {
 	}
 	block = nextBlock;
 	nextBlock = getRandomBlock();
+	clearFullRows();
+
+}
+
+bool GameModel::isRowFull(int row) {
+	for (int i = 0; i < B_WIDTH; i++) {
+		if (gameBoard[i][row] == 0) {
+			return false;
+		}
+	}
+	return true;
+}
+
+void GameModel::clearRow(int row) {
+	for (int i = 0; i < B_WIDTH; i++) {
+		gameBoard[i][row] = 0;
+	}
+}
+
+void GameModel::moveRowDown(int row, int numRows) {
+	for (int i = 0; i < B_WIDTH; i++) {
+		gameBoard[i][row + numRows] = gameBoard[i][row];
+		gameBoard[i][row] = 0;
+	}
+}
+
+int GameModel::clearFullRows() {
+	int completed = 0;
+
+	for (int i = B_HEIGHT - 1; i >= 0; i--) {
+		if (isRowFull(i)) {
+			clearRow(i);
+			completed++;
+		}
+		else if (completed > 0) {
+			moveRowDown(i, completed);
+		}
+	}
+	return completed;
 }
