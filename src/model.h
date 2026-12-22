@@ -41,5 +41,6 @@ class GameModel {
 		bool isCellOutOfBounds(int x, int y);
 		bool isBlockOutOfBoundsLeft();
 		bool isBlockColliding();
+		bool isBlockCollidingLeft();
 		void LockBlock();
 };

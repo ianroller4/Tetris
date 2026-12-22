@@ -41,25 +41,20 @@ void GameModel::moveBlockDown() {
 
 void GameModel::rotateBlockLeft() {
 	block.rotateLeft();
-	if (isBlockOutOfBounds()) {
-		if (isBlockOutOfBoundsLeft()) {
-			moveBlockRight();
-		}
-		else {
-			moveBlockLeft();
-		}
+	// Right now if colliding it just prevents the rotation
+	// ADD KICKING
+	if (isBlockOutOfBounds() || isBlockColliding()) {
+		rotateBlockRight();
 	}
 }
 
 void GameModel::rotateBlockRight() {
 	block.rotateRight();
-	if (isBlockOutOfBounds()) {
-		if (isBlockOutOfBoundsLeft()) {
-			moveBlockRight();
-		}
-		else {
-			moveBlockLeft();
-		}
+
+	// Right now if colliding it just prevents the rotation
+	// ADD KICKING
+	if (isBlockOutOfBounds() || isBlockColliding()) {
+		rotateBlockLeft();
 	}
 }
 
@@ -114,6 +109,15 @@ bool GameModel::isBlockColliding() {
 		if (!isCellEmpty(tile.x, tile.y)) {
 			return true;
 		}
+	}
+	return false;
+}
+
+bool GameModel::isBlockCollidingLeft() {
+	std::vector<Position> tiles = block.getCellPositions();
+
+	for (Position tile : tiles) {
+
 	}
 	return false;
 }
