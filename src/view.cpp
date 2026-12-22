@@ -29,7 +29,7 @@ void View::drawGameLines(GameModel& model) {
 }
 
 void View::drawBlock(Block block) {
-	std::vector<Position> tiles = block.cells[block.rotationState];
+	std::vector<Position> tiles = block.getCellPositions();
 	for (Position tile : tiles) {
 		DrawRectangleRec(getCellRect(tile.x, tile.y), blockColours[block.id]);
 	}

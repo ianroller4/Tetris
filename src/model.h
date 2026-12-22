@@ -11,7 +11,7 @@ class GameModel {
 
 		std::vector<std::vector<int>> gameBoard;
 
-		Block block = LBlock();
+		Block block = IBlock();
 
 		// Game Model Functions
 		void initBoardData();

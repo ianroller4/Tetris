@@ -6,6 +6,7 @@ LBlock::LBlock() {
     cells[1] = { Position(0, 1), Position(1, 1), Position(2, 1), Position(2, 2) };
     cells[2] = { Position(1, 0), Position(1, 1), Position(1, 2), Position(2, 0) };
     cells[3] = { Position(0, 0), Position(0, 1), Position(1, 1), Position(2, 1) };
+    move(3, 0);
 }
 
 JBlock::JBlock() {
@@ -14,6 +15,7 @@ JBlock::JBlock() {
     cells[1] = { Position(0, 1), Position(0, 2), Position(1, 1), Position(2, 1) };
     cells[2] = { Position(1, 0), Position(1, 1), Position(1, 2), Position(2, 2) };
     cells[3] = { Position(0, 1), Position(1, 1), Position(2, 0), Position(2, 1) };
+    move(3, 0);
 }
 IBlock::IBlock() {
     id = 3;
@@ -21,6 +23,7 @@ IBlock::IBlock() {
     cells[1] = { Position(0, 2), Position(1, 2), Position(2, 2), Position(3, 2) };
     cells[2] = { Position(2, 0), Position(2, 1), Position(2, 2), Position(2, 3) };
     cells[3] = { Position(0, 1), Position(1, 1), Position(2, 1), Position(3, 1) };
+    move(3, -1);
 }
 
 OBlock::OBlock() {
@@ -29,6 +32,7 @@ OBlock::OBlock() {
     cells[1] = { Position(0, 0), Position(0, 1), Position(1, 0), Position(1, 1) };
     cells[2] = { Position(0, 0), Position(0, 1), Position(1, 0), Position(1, 1) };
     cells[3] = { Position(0, 0), Position(0, 1), Position(1, 0), Position(1, 1) };
+    move(4, 0);
 }
 
 SBlock::SBlock() {
@@ -37,6 +41,7 @@ SBlock::SBlock() {
     cells[1] = { Position(0, 1), Position(1, 1), Position(1, 2), Position(2, 2) };
     cells[2] = { Position(1, 1), Position(1, 2), Position(2, 0), Position(2, 1) };
     cells[3] = { Position(0, 0), Position(1, 0), Position(1, 1), Position(2, 1) };
+    move(3, 0);
 }
 
 TBlock::TBlock() {
@@ -45,6 +50,7 @@ TBlock::TBlock() {
     cells[1] = { Position(0, 1), Position(1, 1), Position(1, 2), Position(2, 1) };
     cells[2] = { Position(1, 0), Position(1, 1), Position(1, 2), Position(2, 1) };
     cells[3] = { Position(0, 1), Position(1, 0), Position(1, 1), Position(2, 1) };
+    move(3, 0);
 }
 
 ZBlock::ZBlock() {
@@ -53,4 +59,5 @@ ZBlock::ZBlock() {
     cells[1] = { Position(0, 2), Position(1, 1), Position(1, 2), Position(2, 1) };
     cells[2] = { Position(1, 0), Position(1, 1), Position(2, 1), Position(2, 2) };
     cells[3] = { Position(0, 1), Position(1, 0), Position(1, 1), Position(2, 0) };
+    move(3, 0);
 }

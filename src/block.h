@@ -10,4 +10,10 @@ class Block {
 		int id;
 		std::map<int, std::vector<Position>> cells;
 		int rotationState;
+
+		int xOffset;
+		int yOffset;
+
+		void move(int x, int y);
+		std::vector<Position> getCellPositions();
 };

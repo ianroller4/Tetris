@@ -31,6 +31,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\block.h" />
+    <ClInclude Include="src\blocks.h" />
     <ClInclude Include="src\model.h" />
     <ClInclude Include="src\position.h" />
     <ClInclude Include="src\view.h" />

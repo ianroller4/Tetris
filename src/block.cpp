@@ -1,6 +1,24 @@
 #include "block.h"
 
 Block::Block() {
-	id = -1;
-	this -> rotationState = 0;
+	this -> id = -1;
+	this -> rotationState = 3;
+	this -> xOffset = 0;
+	this -> yOffset = 0;
+}
+
+void Block::move(int x, int y) {
+	this -> xOffset += x;
+	this -> yOffset += y;
+}
+
+std::vector<Position> Block::getCellPositions() {
+	std::vector<Position> tiles = cells[rotationState];
+	std::vector<Position> movedTiles;
+
+	for (Position tile : tiles) {
+		movedTiles.push_back(Position(tile.x + xOffset, tile.y + yOffset));
+	}
+
+	return movedTiles;
 }
