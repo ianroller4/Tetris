@@ -38,4 +38,6 @@ class GameModel {
 	private:
 		bool isCellOutOfBounds(int x, int y);
 		bool isBlockOutOfBoundsLeft();
+
+		void LockBlock();
 };

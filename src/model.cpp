@@ -35,6 +35,7 @@ void GameModel::moveBlockDown() {
 	block.move(0, 1);
 	if (isBlockOutOfBounds()) {
 		block.move(0, -1);
+		LockBlock();
 	}
 }
 
@@ -98,4 +99,13 @@ void GameModel::progressiveDown() {
 		timeCounter = 0;
 		moveBlockDown();
 	}
+}
+
+void GameModel::LockBlock() {
+	std::vector<Position> tiles = block.getCellPositions();
+	for (Position tile : tiles) {
+		gameBoard[tile.x][tile.y] = block.id;
+	}
+	block = nextBlock;
+	nextBlock = getRandomBlock();
 }
