@@ -20,5 +20,15 @@ class GameModel {
 		// Game Model Functions
 		void initBoardData();
 		Block getRandomBlock();
+
+		void moveBlockLeft();
+		void moveBlockRight();
+		void moveBlockDown();
+
+		void rotateBlockLeft();
+		void rotateBlockRight();
+
+		bool isBlockOutOfBounds();
 	private:
+		bool isCellOutOfBounds(int x, int y);
 };

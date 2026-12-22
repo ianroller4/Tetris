@@ -15,3 +15,51 @@ Block GameModel::getRandomBlock() {
 	blocks.erase(blocks.begin() + randIndex);
 	return randBlock;
 }
+
+void GameModel::moveBlockLeft() {
+	block.move(-1, 0);
+	if (isBlockOutOfBounds()) {
+		block.move(1, 0);
+	}
+}
+
+void GameModel::moveBlockRight() {
+	block.move(1, 0);
+	if (isBlockOutOfBounds()) {
+		block.move(-1, 0);
+	}
+}
+
+void GameModel::moveBlockDown() {
+	block.move(0, 1);
+	if (isBlockOutOfBounds()) {
+		block.move(0, -1);
+	}
+}
+
+void GameModel::rotateBlockLeft() {
+	block.rotateLeft();
+}
+
+void GameModel::rotateBlockRight() {
+	block.rotateRight();
+}
+
+bool GameModel::isBlockOutOfBounds() {
+	std::vector<Position> tiles = block.getCellPositions();
+
+	for (Position tile : tiles) {
+		if (isCellOutOfBounds(tile.x, tile.y)) {
+			return true;
+		}
+	}
+	return false;
+}
+
+bool GameModel::isCellOutOfBounds(int x, int y) {
+	if (x >= 0 && x < B_WIDTH && y >= 0 && y < B_HEIGHT) {
+		return false;
+	}
+
+	return true;
+}

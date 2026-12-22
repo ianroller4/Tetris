@@ -3,20 +3,20 @@
 void Controller::handleInput(GameModel& model) {
 	// Movement controls
 	if (IsKeyPressed(KEY_DOWN)) {
-		model.block.move(0, 1);
+		model.moveBlockDown();
 	}
 	if (IsKeyPressed(KEY_LEFT)) {
-		model.block.move(-1, 0);
+		model.moveBlockLeft();
 	}
 	if (IsKeyPressed(KEY_RIGHT)) {
-		model.block.move(1, 0);
+		model.moveBlockRight();
 	}
 
 	// Rotate controls
 	if (IsKeyPressed(KEY_Z)) {
-		model.block.rotateLeft();
+		model.rotateBlockLeft();
 	}
 	if (IsKeyPressed(KEY_X)) {
-		model.block.rotateRight();
+		model.rotateBlockRight();
 	}
 }
