@@ -39,10 +39,26 @@ void GameModel::moveBlockDown() {
 
 void GameModel::rotateBlockLeft() {
 	block.rotateLeft();
+	if (isBlockOutOfBounds()) {
+		if (isBlockOutOfBoundsLeft()) {
+			moveBlockRight();
+		}
+		else {
+			moveBlockLeft();
+		}
+	}
 }
 
 void GameModel::rotateBlockRight() {
 	block.rotateRight();
+	if (isBlockOutOfBounds()) {
+		if (isBlockOutOfBoundsLeft()) {
+			moveBlockRight();
+		}
+		else {
+			moveBlockLeft();
+		}
+	}
 }
 
 bool GameModel::isBlockOutOfBounds() {
@@ -62,4 +78,15 @@ bool GameModel::isCellOutOfBounds(int x, int y) {
 	}
 
 	return true;
+}
+
+bool GameModel::isBlockOutOfBoundsLeft() {
+	std::vector<Position> tiles = block.getCellPositions();
+
+	for (Position tile : tiles) {
+		if (tile.x < 0) {
+			return true;
+		}
+	}
+	return false;
 }

@@ -29,6 +29,8 @@ class GameModel {
 		void rotateBlockRight();
 
 		bool isBlockOutOfBounds();
+
 	private:
 		bool isCellOutOfBounds(int x, int y);
+		bool isBlockOutOfBoundsLeft();
 };
