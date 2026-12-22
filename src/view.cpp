@@ -40,7 +40,7 @@ Rectangle View::getCellRect(int x, int y) {
 }
 
 void View::initView() {
-	cellSize = windowH() / 20;
+	cellSize = static_cast<float>(windowH()) / 20.0f;
 }
 
 int View::windowW() {
