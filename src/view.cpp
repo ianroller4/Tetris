@@ -1,13 +1,22 @@
 #include "view.h"
 
+void View::initView() {
+	cellSize = static_cast<float>(windowH() * 0.95f) / 20.0f;
+	top = (windowH() - cellSize * GameModel::B_HEIGHT) / 2.0f;
+	left = (windowW() - cellSize * GameModel::B_WIDTH) / 2.0f;
+
+	miniCellSize = cellSize * 0.25f;
+}
+
 void View::draw(GameModel& model) {
 	ClearBackground(DARKGRAY);
-	
 
 	// Draw Game Board
 	drawGameBoard(model);
+	drawGameBoardBorder();
 	
 	drawBlock(model.block);
+	drawNextBlocks(model);
 
 	drawGameLines(model);
 }
@@ -18,6 +27,10 @@ void View::drawGameBoard(GameModel& model) {
 			DrawRectangleRec(getCellRect(i, j), blockColours[model.gameBoard[i][j]]);
 		}
 	}
+}
+
+void View::drawGameBoardBorder() {
+	DrawRectangleLinesEx(getGameBorderRect(), borderThickness, BLACK);
 }
 
 void View::drawGameLines(GameModel& model) {
@@ -35,16 +48,62 @@ void View::drawBlock(Block block) {
 	}
 }
 
-Rectangle View::getCellRect(int x, int y) {
-	return { LEFT + x * cellSize, TOP + y * cellSize, cellSize, cellSize };
+void View::drawNextBlocks(GameModel& model) {
+	Rectangle border = getGameBorderRect();
+	float nextLeft = border.x + border.width;
+	float nextTop = border.y + border.height * 0.1f;
+	float nextWidth = border.x * 0.8f;
+	float nextHeight = border.height * 0.575f;
+
+	Rectangle nextRec = { nextLeft, nextTop, nextWidth, nextHeight };
+	const char* text = "NEXT";
+	int fontSize = 40;
+	float textWidth = MeasureText(text, fontSize);
+	float textX = (nextRec.width - textWidth) / 2.0f + nextRec.x;
+	float textY = nextRec.y + fontSize * 0.1f;
+
+	float miniRecWH = nextRec.width * 0.75f;
+	float miniRecX = (nextRec.width - miniRecWH) / 2.0f + nextRec.x;
+	float miniRecY = nextRec.y + fontSize * 1.2f;
+
+	Rectangle miniRecOne = {miniRecX, miniRecY, miniRecWH, miniRecWH};
+	Rectangle miniRecTwo = { miniRecX, miniRecY + miniRecWH * 1.1f, miniRecWH, miniRecWH };
+	Rectangle miniRecThree = { miniRecX, miniRecTwo.y + miniRecWH * 1.1f, miniRecWH, miniRecWH };
+
+
+	DrawRectangleRec(nextRec, GRAY);
+	DrawText(text, textX, textY, fontSize, BLACK);
+	DrawRectangleRec(miniRecOne, BLACK);
+	DrawRectangleRec(miniRecTwo, BLACK);
+	DrawRectangleRec(miniRecThree, BLACK);
+
+	// Draw next block
+	std::vector<Position> tiles = model.nextBlock.getCellPositions();
+	if (model.nextBlock.id == 3) {
+
+	}
+	else if (model.nextBlock.id == 4) {
+
+	}
+	else {
+
+	}
+
+	// Draw next next block
+
+	// Draw next next next block
 }
 
-void View::initView() {
-	cellSize = static_cast<float>(windowH()) / 20.0f;
+Rectangle View::getCellRect(int x, int y) {
+	return { left + x * cellSize, top + y * cellSize, cellSize, cellSize };
+}
+
+Rectangle View::getGameBorderRect() {
+	return { left - borderThickness, top - borderThickness, cellSize * GameModel::B_WIDTH + borderThickness * 2, cellSize * GameModel::B_HEIGHT + borderThickness * 2 };
 }
 
 int View::windowW() {
-	return 600;
+	return 1200;
 }
 
 int View::windowH() {

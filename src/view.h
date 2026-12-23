@@ -9,25 +9,32 @@
 class View {
 public:
 	float cellSize = 20.0f;
+	float miniCellSize = 20.0f;
 
-	static constexpr float TOP = 0.0f;
-	static constexpr float LEFT = 0.0f;
+	float top = 0.0f;
+	float left = 0.0f;
+
+	float borderThickness = 10;
 
 	Color blockColours[8] = { GRAY, GREEN, RED, ORANGE, YELLOW, PURPLE, SKYBLUE, DARKBLUE };
+
+	void initView();
 
 	// Main Draw
 	void draw(GameModel& model);
 
 	// Section Draws
 	void drawGameBoard(GameModel& model);
+	void drawGameBoardBorder();
 	void drawGameLines(GameModel& model);
 	
 	void drawBlock(Block block);
+	void drawNextBlocks(GameModel& model);
 
 	// Drawing Helpers
 	Rectangle getCellRect(int x, int y);
+	Rectangle getGameBorderRect();
 
-	void initView();
 	static int windowW();
 	static int windowH();
 };
