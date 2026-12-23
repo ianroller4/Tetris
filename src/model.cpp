@@ -8,9 +8,10 @@ void GameModel::initBoardData() {
 }
 
 void GameModel::resetGame() {
-	initBoardData();
+	blocks = { LBlock(), JBlock(), IBlock(), OBlock(), SBlock(), TBlock(), ZBlock() };
 	gameState = GameState::PLAYING;
 	timeCounter = 0;
+	initBoardData();
 }
 
 Block GameModel::getRandomBlock() {
