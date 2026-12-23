@@ -23,6 +23,8 @@ void View::draw(GameModel& model) {
 	drawNextBlocks(model);
 
 	drawLevel(model);
+
+	drawScore(model);
 }
 
 void View::drawGameBoard(GameModel& model) {
@@ -141,13 +143,43 @@ void View::drawNextBlocks(GameModel& model) {
 void View::drawLevel(GameModel& model) {
 	Rectangle border = getGameBorderRect();
 	float levelLeft = border.x + border.width;
-	float levelTop = border.y + border.height * 0.7f;
+	float levelTop = border.y + border.height * 0.05f;
 	float levelWidth = border.x * 0.8f;
-	float levelHeight = border.height * 0.2f;
+	float levelHeight = border.height * 0.04f;
 
 	Rectangle levelRec = { levelLeft, levelTop, levelWidth, levelHeight };
 	DrawRectangleRec(levelRec, GRAY);
 
+	std::string text = "LEVEL: " + std::to_string(model.level);
+	int fontSize = 40;
+	float textWidth = MeasureText(text.c_str(), fontSize);
+	float textX = (levelRec.width - textWidth) / 2.0f + levelRec.x;
+	float textY = (levelRec.height - fontSize) / 2.0f + levelRec.y;
+	DrawText(text.c_str(), textX, textY, fontSize, BLACK);
+}
+
+void View::drawScore(GameModel& model) {
+	int fontSize = 40;
+	Rectangle border = getGameBorderRect();
+	float scoreLeft = border.x + border.width;
+	float scoreTop = border.y + border.height * 0.7f;
+	float scoreWidth = border.x * 0.8f;
+	float scoreHeight = fontSize * 2.5f;
+
+	Rectangle scoreRec = { scoreLeft, scoreTop, scoreWidth, scoreHeight };
+	DrawRectangleRec(scoreRec, GRAY);
+
+	std::string text = "SCORE:";
+	float textWidth = MeasureText(text.c_str(), fontSize);
+	float textX = (scoreRec.width - textWidth) / 2.0f + scoreRec.x;
+	float textY = fontSize / 4.0f + scoreRec.y;
+	DrawText(text.c_str(), textX, textY, fontSize, BLACK);
+
+	text = std::to_string(model.score);
+	textWidth = MeasureText(text.c_str(), fontSize);
+	textX = (scoreRec.width - textWidth) / 2.0f + scoreRec.x;
+	textY = fontSize / 4.0f + fontSize * 1.25f + scoreRec.y;
+	DrawText(text.c_str(), textX, textY, fontSize, BLACK);
 }
 
 Rectangle View::getCellRect(int x, int y) {

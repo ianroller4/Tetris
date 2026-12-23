@@ -23,6 +23,7 @@ class GameModel {
 		int timeCountMax = 60;
 
 		int level = 1;
+		int score = 0;
 
 		enum class GameState { PLAYING, LOST, PAUSED, GAME_START };
 		GameState gameState = GameState::PLAYING;
@@ -59,4 +60,6 @@ class GameModel {
 		bool isRowFull(int row);
 		void clearRow(int row);
 		void moveRowDown(int row, int numRows);
+
+		void updateScore(int linesCleared);
 };

@@ -5,6 +5,7 @@
 #include "block.h"
 #include <vector>
 #include "position.h"
+#include <string>
 
 class View {
 public:
@@ -32,6 +33,7 @@ public:
 	void drawNextBlocks(GameModel& model);
 
 	void drawLevel(GameModel& model);
+	void drawScore(GameModel& model);
 
 	// Drawing Helpers
 	Rectangle getCellRect(int x, int y);

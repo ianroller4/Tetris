@@ -13,6 +13,9 @@ void GameModel::resetGame() {
 	blocks = { LBlock(), JBlock(), IBlock(), OBlock(), SBlock(), TBlock(), ZBlock() };
 	gameState = GameState::PLAYING;
 	timeCounter = 0;
+	timeCountMax = 60;
+	level = 1;
+	score = 0;
 	initBoardData();
 }
 
@@ -194,5 +197,27 @@ int GameModel::clearFullRows() {
 			moveRowDown(i, completed);
 		}
 	}
+	updateScore(completed);
 	return completed;
+}
+
+void GameModel::updateScore(int linesCleared) {
+	int basePointValue = 0;
+	switch (linesCleared) {
+		case 1:
+			basePointValue = 100;
+			break;
+		case 2:
+			basePointValue = 300;
+			break;
+		case 3:
+			basePointValue = 500;
+			break;
+		case 4:
+			basePointValue = 800;
+			break;
+	}
+
+	score += basePointValue * level;
+	level = score / 1000 + 1;
 }
