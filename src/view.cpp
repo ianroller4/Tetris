@@ -5,7 +5,7 @@ void View::initView() {
 	top = (windowH() - cellSize * GameModel::B_HEIGHT) / 2.0f;
 	left = (windowW() - cellSize * GameModel::B_WIDTH) / 2.0f;
 
-	miniCellSize = cellSize * 0.25f;
+	miniCellSize = cellSize * 0.5f;
 }
 
 void View::draw(GameModel& model) {
@@ -19,6 +19,8 @@ void View::draw(GameModel& model) {
 	drawNextBlocks(model);
 
 	drawGameLines(model);
+
+	drawNextBlocks(model);
 }
 
 void View::drawGameBoard(GameModel& model) {
@@ -78,20 +80,60 @@ void View::drawNextBlocks(GameModel& model) {
 	DrawRectangleRec(miniRecThree, BLACK);
 
 	// Draw next block
-	std::vector<Position> tiles = model.nextBlock.getCellPositions();
+	std::vector<Position> tiles = model.nextBlock.cells[3];
+	float tx;
+	float ty;
 	if (model.nextBlock.id == 3) {
-
+		ty = (miniRecOne.height - miniCellSize) / 2.0f + miniRecOne.y;
+		tx = (miniRecOne.width - 4 * miniCellSize) / 2.0f + miniRecOne.x;
 	}
 	else if (model.nextBlock.id == 4) {
-
+		ty = (miniRecOne.height - 2 * miniCellSize) / 2.0f + miniRecOne.y;
+		tx = (miniRecOne.width - 2 * miniCellSize) / 2.0f + miniRecOne.x;
 	}
 	else {
-
+		ty = (miniRecOne.height - 2 * miniCellSize) / 2.0f + miniRecOne.y;
+		tx = (miniRecOne.width - 3 * miniCellSize) / 2.0f + miniRecOne.x;
+	}
+	for (Position tile : tiles) {
+		DrawRectangle(tx + tile.x * miniCellSize, ty + tile.y * miniCellSize, miniCellSize, miniCellSize, WHITE);
 	}
 
 	// Draw next next block
+	tiles = model.nnBlock.cells[3];
+	if (model.nnBlock.id == 3) {
+		ty = (miniRecTwo.height - miniCellSize) / 2.0f + miniRecTwo.y;
+		tx = (miniRecTwo.width - 4 * miniCellSize) / 2.0f + miniRecTwo.x;
+	}
+	else if (model.nnBlock.id == 4) {
+		ty = (miniRecTwo.height - 2 * miniCellSize) / 2.0f + miniRecTwo.y;
+		tx = (miniRecTwo.width - 2 * miniCellSize) / 2.0f + miniRecTwo.x;
+	}
+	else {
+		ty = (miniRecTwo.height - 2 * miniCellSize) / 2.0f + miniRecTwo.y;
+		tx = (miniRecTwo.width - 3 * miniCellSize) / 2.0f + miniRecTwo.x;
+	}
+	for (Position tile : tiles) {
+		DrawRectangle(tx + tile.x * miniCellSize, ty + tile.y * miniCellSize, miniCellSize, miniCellSize, WHITE);
+	}
 
 	// Draw next next next block
+	tiles = model.nnnBlock.cells[3];
+	if (model.nnnBlock.id == 3) {
+		ty = (miniRecThree.height - miniCellSize) / 2.0f + miniRecThree.y;
+		tx = (miniRecThree.width - 4 * miniCellSize) / 2.0f + miniRecThree.x;
+	}
+	else if (model.nnnBlock.id == 4) {
+		ty = (miniRecThree.height - 2 * miniCellSize) / 2.0f + miniRecThree.y;
+		tx = (miniRecThree.width - 2 * miniCellSize) / 2.0f + miniRecThree.x;
+	}
+	else {
+		ty = (miniRecThree.height - 2 * miniCellSize) / 2.0f + miniRecThree.y;
+		tx = (miniRecThree.width - 3 * miniCellSize) / 2.0f + miniRecThree.x;
+	}
+	for (Position tile : tiles) {
+		DrawRectangle(tx + tile.x * miniCellSize, ty + tile.y * miniCellSize, miniCellSize, miniCellSize, WHITE);
+	}
 }
 
 Rectangle View::getCellRect(int x, int y) {

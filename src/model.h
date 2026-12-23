@@ -14,6 +14,8 @@ class GameModel {
 
 		Block block = IBlock();
 		Block nextBlock;
+		Block nnBlock;
+		Block nnnBlock;
 
 		std::vector<Block> blocks = { LBlock(), JBlock(), IBlock(), OBlock(), SBlock(), TBlock(), ZBlock() };
 

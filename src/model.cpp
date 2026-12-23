@@ -5,6 +5,8 @@ void GameModel::initBoardData() {
 	gameBoard.assign(B_WIDTH, std::vector<int>(B_HEIGHT, 0));
 	block = getRandomBlock();
 	nextBlock = getRandomBlock();
+	nnBlock = getRandomBlock();
+	nnnBlock = getRandomBlock();
 }
 
 void GameModel::resetGame() {
@@ -151,7 +153,9 @@ void GameModel::LockBlock() {
 		if (isBlockColliding()) {
 			gameState = GameState::LOST;
 		}
-		nextBlock = getRandomBlock();
+		nextBlock = nnBlock;
+		nnBlock = nnnBlock;
+		nnnBlock = getRandomBlock();
 		clearFullRows();
 	}
 }
