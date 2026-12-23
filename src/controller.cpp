@@ -19,4 +19,8 @@ void Controller::handleInput(GameModel& model) {
 	if (IsKeyPressed(KEY_X)) {
 		model.rotateBlockRight();
 	}
+
+	if (IsKeyPressed(KEY_R)) {
+		model.resetGame();
+	}
 }

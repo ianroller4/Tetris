@@ -20,8 +20,14 @@ class GameModel {
 		int timeCounter = 0;
 		int timeCountMax = 60;
 
+		enum class GameState { PLAYING, LOST, PAUSED, GAME_START };
+		GameState gameState = GameState::PLAYING;
+
 		// Game Model Functions
 		void initBoardData();
+
+		void resetGame();
+
 		Block getRandomBlock();
 
 		void moveBlockLeft();
