@@ -21,6 +21,8 @@ void View::draw(GameModel& model) {
 	drawGameLines(model);
 
 	drawNextBlocks(model);
+
+	drawLevel(model);
 }
 
 void View::drawGameBoard(GameModel& model) {
@@ -134,6 +136,18 @@ void View::drawNextBlocks(GameModel& model) {
 	for (Position tile : tiles) {
 		DrawRectangle(tx + tile.x * miniCellSize, ty + tile.y * miniCellSize, miniCellSize, miniCellSize, WHITE);
 	}
+}
+
+void View::drawLevel(GameModel& model) {
+	Rectangle border = getGameBorderRect();
+	float levelLeft = border.x + border.width;
+	float levelTop = border.y + border.height * 0.7f;
+	float levelWidth = border.x * 0.8f;
+	float levelHeight = border.height * 0.2f;
+
+	Rectangle levelRec = { levelLeft, levelTop, levelWidth, levelHeight };
+	DrawRectangleRec(levelRec, GRAY);
+
 }
 
 Rectangle View::getCellRect(int x, int y) {

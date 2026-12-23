@@ -22,6 +22,8 @@ class GameModel {
 		int timeCounter = 0;
 		int timeCountMax = 60;
 
+		int level = 1;
+
 		enum class GameState { PLAYING, LOST, PAUSED, GAME_START };
 		GameState gameState = GameState::PLAYING;
 

@@ -31,6 +31,8 @@ public:
 	void drawBlock(Block block);
 	void drawNextBlocks(GameModel& model);
 
+	void drawLevel(GameModel& model);
+
 	// Drawing Helpers
 	Rectangle getCellRect(int x, int y);
 	Rectangle getGameBorderRect();
