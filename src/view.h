@@ -17,8 +17,26 @@ public:
 
 	float borderThickness = 10;
 
-	Color blockColours[8] = { GRAY, GREEN, RED, ORANGE, YELLOW, PURPLE, SKYBLUE, DARKBLUE };
-	Color ghostColours[8] = { GRAY, GREEN, RED, ORANGE, YELLOW, PURPLE, SKYBLUE, DARKBLUE };
+	Color blockColours[8] = { 
+		GRAY, 
+		{240, 160, 0, 255},
+		{0, 0, 240, 255},
+		{0, 255, 255, 255},
+		{255, 255, 0, 255},
+		{0, 240, 0, 255},
+		{160, 0, 240, 255},
+		{240, 0, 0, 255}
+	};
+	Color ghostColours[8] = {
+		GRAY,
+		{ 240, 160, 0, 64 },
+		{ 0, 0, 240, 64 },
+		{ 0, 255, 255, 64 },
+		{ 255, 255, 0, 64 },
+		{ 0, 240, 0, 64 },
+		{ 160, 0, 240, 64 },
+		{ 240, 0, 0, 64 }
+	};
 
 	void initView();
 

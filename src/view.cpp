@@ -59,7 +59,7 @@ void View::drawCurrentBlock(Block block) {
 void View::drawGhostBlock(Block block) {
 	std::vector<Position> tiles = block.getCellPositions();
 	for (Position tile : tiles) {
-		DrawRectangleRec(getCellRect(tile.x, tile.y), blockColours[block.id]);
+		DrawRectangleRec(getCellRect(tile.x, tile.y), ghostColours[block.id]);
 	}
 }
 
