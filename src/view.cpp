@@ -26,6 +26,8 @@ void View::draw(GameModel& model) {
 	drawLevel(model);
 	drawScore(model);
 	drawLinesTillNextLevel(model);
+
+	drawGameState(model);
 }
 
 void View::drawGameBoard(GameModel& model) {
@@ -164,6 +166,7 @@ void View::drawBlockPreview(Rectangle rec, Block block) {
 
 void View::drawLinesTillNextLevel(GameModel& model) {
 	Rectangle border = getGameBorderRect();
+
 	float barRecWidth = border.x / 8.0f;
 	float barRecHeight = border.height * 0.8f;
 	Rectangle barRec = { border.x - barRecWidth, border.y + (border.height - barRecHeight), barRecWidth, barRecHeight };
@@ -181,6 +184,36 @@ void View::drawLinesTillNextLevel(GameModel& model) {
 		Vector2 rightPoint = { barRec.x + barRec.width, barRec.y + i * barRec.height / 10.0f };
 		DrawLineEx(leftPoint, rightPoint, borderThickness, BLACK);
 	}
+}
+
+void View::drawGameState(GameModel& model) {
+	Rectangle border = getGameBorderRect();
+	Rectangle gameStateRec = { border.x, border.y - border.height / 10.0f, border.width, border.height / 10.0f};
+
+	DrawRectangleRounded(gameStateRec, 0.5f, 1000, BLUE);
+	std::string statusText = "";
+	int fontSize = 50;
+
+	switch (model.gameState) {
+	case GameModel::GameState::GAME_START:
+		statusText = "Start";
+		break;
+	case GameModel::GameState::PLAYING:
+		statusText = "PLAYING";
+		break;
+	case GameModel::GameState::LOST:
+		statusText = "LOST";
+		break;
+	case GameModel::GameState::PAUSED:
+		statusText = "PAUSED";
+		break;
+	}
+
+	float textX = (gameStateRec.width - MeasureText(statusText.c_str(), fontSize)) / 2.0f + gameStateRec.x;
+	float textY = (gameStateRec.height - fontSize) / 2.0f + gameStateRec.y;
+	DrawText(statusText.c_str(), textX, textY, fontSize, BLACK);
+
+	DrawRectangleRoundedLinesEx(gameStateRec, 0.5f, 1000, borderThickness, BLACK);
 }
 
 Rectangle View::getCellRect(int x, int y) {
