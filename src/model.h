@@ -3,6 +3,8 @@
 #include <vector>
 #include <random>
 #include "blocks.h"
+#include <optional>
+#include <algorithm>
 
 class GameModel {
 	public:
@@ -17,6 +19,8 @@ class GameModel {
 		Block nnBlock;
 		Block nnnBlock;
 
+		std::optional<Block> hold = std::nullopt;
+
 		std::vector<Block> blocks = { LBlock(), JBlock(), IBlock(), OBlock(), SBlock(), TBlock(), ZBlock() };
 
 		int timeCounter = 0;
@@ -24,6 +28,7 @@ class GameModel {
 
 		int level = 1;
 		int score = 0;
+		int linesCleared = 0;
 
 		enum class GameState { PLAYING, LOST, PAUSED, GAME_START };
 		GameState gameState = GameState::PLAYING;
@@ -61,5 +66,6 @@ class GameModel {
 		void clearRow(int row);
 		void moveRowDown(int row, int numRows);
 
-		void updateScore(int linesCleared);
+		void updateScore(int numCleared);
+		void updateLevel(int numCleared);
 };

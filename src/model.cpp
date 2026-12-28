@@ -16,6 +16,8 @@ void GameModel::resetGame() {
 	timeCountMax = 60;
 	level = 1;
 	score = 0;
+	linesCleared = 0;
+	hold = std::nullopt;
 	initBoardData();
 }
 
@@ -159,7 +161,9 @@ void GameModel::LockBlock() {
 		nextBlock = nnBlock;
 		nnBlock = nnnBlock;
 		nnnBlock = getRandomBlock();
-		clearFullRows();
+		int rowsCleared = clearFullRows();
+		updateScore(rowsCleared);
+		updateLevel(rowsCleared);
 	}
 }
 
@@ -197,13 +201,12 @@ int GameModel::clearFullRows() {
 			moveRowDown(i, completed);
 		}
 	}
-	updateScore(completed);
 	return completed;
 }
 
-void GameModel::updateScore(int linesCleared) {
+void GameModel::updateScore(int numCleared) {
 	int basePointValue = 0;
-	switch (linesCleared) {
+	switch (numCleared) {
 		case 1:
 			basePointValue = 100;
 			break;
@@ -219,5 +222,10 @@ void GameModel::updateScore(int linesCleared) {
 	}
 
 	score += basePointValue * level;
-	level = score / 1000 + 1;
+}
+
+void GameModel::updateLevel(int numCleared) {
+	linesCleared += numCleared;
+	level = linesCleared / 10 + 1;
+	timeCountMax = std::clamp(60 - (level - 1) * 5, 10, 60);
 }
