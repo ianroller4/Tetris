@@ -11,6 +11,9 @@ void Controller::handleInput(GameModel& model) {
 	if (IsKeyPressed(KEY_RIGHT)) {
 		model.moveBlockRight();
 	}
+	if (IsKeyPressed(KEY_SPACE)) {
+		model.dropBlock();
+	}
 
 	// Rotate controls
 	if (IsKeyPressed(KEY_Z)) {

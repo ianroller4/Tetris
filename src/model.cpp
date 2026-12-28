@@ -59,6 +59,19 @@ void GameModel::moveBlockDown() {
 	}
 }
 
+void GameModel::dropBlock() {
+	if (gameState == GameState::PLAYING) {
+		while (true) {
+			block.move(0, 1);
+			if (isBlockOutOfBounds() || isBlockColliding()) {
+				block.move(0, -1);
+				break;
+			}
+		}
+		LockBlock();
+	}
+}
+
 void GameModel::rotateBlockLeft() {
 	if (gameState == GameState::PLAYING) {
 		block.rotateLeft();

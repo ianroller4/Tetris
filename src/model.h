@@ -43,6 +43,7 @@ class GameModel {
 		void moveBlockLeft();
 		void moveBlockRight();
 		void moveBlockDown();
+		void dropBlock();
 
 		void rotateBlockLeft();
 		void rotateBlockRight();
