@@ -18,7 +18,7 @@ void GameModel::resetGame() {
 	timeCountMax = 60;
 	level = 1;
 	score = 0;
-	linesCleared = 0;
+	linesTillNextLevel = 10;
 	held = std::nullopt;
 	initBoardData();
 }
@@ -283,7 +283,10 @@ void GameModel::updateScore(int numCleared) {
 }
 
 void GameModel::updateLevel(int numCleared) {
-	linesCleared += numCleared;
-	level = linesCleared / 10 + 1;
+	linesTillNextLevel -= numCleared;
+	if (linesTillNextLevel <= 0) {
+		level++;
+		linesTillNextLevel = 10 + linesTillNextLevel;
+	}
 	timeCountMax = std::clamp(60 - (level - 1) * 5, 10, 60);
 }

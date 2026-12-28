@@ -30,7 +30,7 @@ class GameModel {
 
 		int level = 1;
 		int score = 0;
-		int linesCleared = 0;
+		int linesTillNextLevel = 10;
 
 		enum class GameState { PLAYING, LOST, PAUSED, GAME_START };
 		GameState gameState = GameState::PLAYING;

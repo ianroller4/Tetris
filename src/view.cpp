@@ -57,7 +57,6 @@ void View::drawCurrentBlock(Block block) {
 }
 
 void View::drawGhostBlock(Block block) {
-	
 	std::vector<Position> tiles = block.getCellPositions();
 	for (Position tile : tiles) {
 		DrawRectangleRec(getCellRect(tile.x, tile.y), blockColours[block.id]);
@@ -170,6 +169,11 @@ void View::drawLinesTillNextLevel(GameModel& model) {
 	Rectangle barRec = { border.x - barRecWidth, border.y + (border.height - barRecHeight), barRecWidth, barRecHeight };
 
 	DrawRectangleRounded(barRec, 0.5f, 1000, BLUE);
+
+	float linesBarHeight = barRec.height - model.linesTillNextLevel * barRec.height / 10.0f;
+	Rectangle linesBar = { barRec.x, barRec.y + (barRec.height - linesBarHeight), barRec.width, linesBarHeight };
+	DrawRectangleRounded(linesBar, 0.5f, 1000, GREEN);
+
 	DrawRectangleRoundedLinesEx(barRec, 0.5f, 1000, borderThickness, BLACK);
 }
 
