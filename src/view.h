@@ -18,6 +18,7 @@ public:
 	float borderThickness = 10;
 
 	Color blockColours[8] = { GRAY, GREEN, RED, ORANGE, YELLOW, PURPLE, SKYBLUE, DARKBLUE };
+	Color ghostColours[8] = { GRAY, GREEN, RED, ORANGE, YELLOW, PURPLE, SKYBLUE, DARKBLUE };
 
 	void initView();
 
@@ -29,11 +30,17 @@ public:
 	void drawGameBoardBorder();
 	void drawGameLines(GameModel& model);
 	
-	void drawBlock(Block block);
-	void drawNextBlocks(GameModel& model);
+	void drawCurrentBlock(Block block);
+	void drawGhostBlock(Block block);
 
 	void drawLevel(GameModel& model);
 	void drawScore(GameModel& model);
+	void drawNextBlocks(GameModel& model);
+	void drawHeldBlock(GameModel& model);
+	void drawBlockPreview(Rectangle rec, Block block);
+	void drawLinesTillNextLevel(GameModel& model);
+
+	void drawGameState(GameModel& model);
 
 	// Drawing Helpers
 	Rectangle getCellRect(int x, int y);

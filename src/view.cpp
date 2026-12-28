@@ -1,7 +1,7 @@
 #include "view.h"
 
 void View::initView() {
-	cellSize = static_cast<float>(windowH() * 0.95f) / 20.0f;
+	cellSize = static_cast<float>(windowH() * 0.8f) / 20.0f;
 	top = (windowH() - cellSize * GameModel::B_HEIGHT) / 2.0f;
 	left = (windowW() - cellSize * GameModel::B_WIDTH) / 2.0f;
 
@@ -15,16 +15,16 @@ void View::draw(GameModel& model) {
 	drawGameBoard(model);
 	drawGameBoardBorder();
 	
-	drawBlock(model.block);
-	drawNextBlocks(model);
+	drawCurrentBlock(model.block);
 
 	drawGameLines(model);
 
+	drawHeldBlock(model);
 	drawNextBlocks(model);
 
 	drawLevel(model);
-
 	drawScore(model);
+	drawLinesTillNextLevel(model);
 }
 
 void View::drawGameBoard(GameModel& model) {
@@ -36,7 +36,8 @@ void View::drawGameBoard(GameModel& model) {
 }
 
 void View::drawGameBoardBorder() {
-	DrawRectangleLinesEx(getGameBorderRect(), borderThickness, BLACK);
+	DrawRectangleRoundedLinesEx(getGameBorderRect(), 0.1f, 1000, borderThickness, BLACK);
+	//DrawRectangleLinesEx(getGameBorderRect(), borderThickness, BLACK);
 }
 
 void View::drawGameLines(GameModel& model) {
@@ -47,139 +48,124 @@ void View::drawGameLines(GameModel& model) {
 	}
 }
 
-void View::drawBlock(Block block) {
+void View::drawCurrentBlock(Block block) {
 	std::vector<Position> tiles = block.getCellPositions();
 	for (Position tile : tiles) {
 		DrawRectangleRec(getCellRect(tile.x, tile.y), blockColours[block.id]);
 	}
 }
 
-void View::drawNextBlocks(GameModel& model) {
-	Rectangle border = getGameBorderRect();
-	float nextLeft = border.x + border.width;
-	float nextTop = border.y + border.height * 0.1f;
-	float nextWidth = border.x * 0.8f;
-	float nextHeight = border.height * 0.575f;
+void View::drawGhostBlock(Block block) {
 
-	Rectangle nextRec = { nextLeft, nextTop, nextWidth, nextHeight };
-	const char* text = "NEXT";
-	int fontSize = 40;
-	float textWidth = MeasureText(text, fontSize);
-	float textX = (nextRec.width - textWidth) / 2.0f + nextRec.x;
-	float textY = nextRec.y + fontSize * 0.1f;
-
-	float miniRecWH = nextRec.width * 0.75f;
-	float miniRecX = (nextRec.width - miniRecWH) / 2.0f + nextRec.x;
-	float miniRecY = nextRec.y + fontSize * 1.2f;
-
-	Rectangle miniRecOne = {miniRecX, miniRecY, miniRecWH, miniRecWH};
-	Rectangle miniRecTwo = { miniRecX, miniRecY + miniRecWH * 1.1f, miniRecWH, miniRecWH };
-	Rectangle miniRecThree = { miniRecX, miniRecTwo.y + miniRecWH * 1.1f, miniRecWH, miniRecWH };
-
-
-	DrawRectangleRec(nextRec, GRAY);
-	DrawText(text, textX, textY, fontSize, BLACK);
-	DrawRectangleRec(miniRecOne, BLACK);
-	DrawRectangleRec(miniRecTwo, BLACK);
-	DrawRectangleRec(miniRecThree, BLACK);
-
-	// Draw next block
-	std::vector<Position> tiles = model.nextBlock.cells[3];
-	float tx;
-	float ty;
-	if (model.nextBlock.id == 3) {
-		ty = (miniRecOne.height - miniCellSize) / 2.0f + miniRecOne.y;
-		tx = (miniRecOne.width - 4 * miniCellSize) / 2.0f + miniRecOne.x;
-	}
-	else if (model.nextBlock.id == 4) {
-		ty = (miniRecOne.height - 2 * miniCellSize) / 2.0f + miniRecOne.y;
-		tx = (miniRecOne.width - 2 * miniCellSize) / 2.0f + miniRecOne.x;
-	}
-	else {
-		ty = (miniRecOne.height - 2 * miniCellSize) / 2.0f + miniRecOne.y;
-		tx = (miniRecOne.width - 3 * miniCellSize) / 2.0f + miniRecOne.x;
-	}
-	for (Position tile : tiles) {
-		DrawRectangle(tx + tile.x * miniCellSize, ty + tile.y * miniCellSize, miniCellSize, miniCellSize, WHITE);
-	}
-
-	// Draw next next block
-	tiles = model.nnBlock.cells[3];
-	if (model.nnBlock.id == 3) {
-		ty = (miniRecTwo.height - miniCellSize) / 2.0f + miniRecTwo.y;
-		tx = (miniRecTwo.width - 4 * miniCellSize) / 2.0f + miniRecTwo.x;
-	}
-	else if (model.nnBlock.id == 4) {
-		ty = (miniRecTwo.height - 2 * miniCellSize) / 2.0f + miniRecTwo.y;
-		tx = (miniRecTwo.width - 2 * miniCellSize) / 2.0f + miniRecTwo.x;
-	}
-	else {
-		ty = (miniRecTwo.height - 2 * miniCellSize) / 2.0f + miniRecTwo.y;
-		tx = (miniRecTwo.width - 3 * miniCellSize) / 2.0f + miniRecTwo.x;
-	}
-	for (Position tile : tiles) {
-		DrawRectangle(tx + tile.x * miniCellSize, ty + tile.y * miniCellSize, miniCellSize, miniCellSize, WHITE);
-	}
-
-	// Draw next next next block
-	tiles = model.nnnBlock.cells[3];
-	if (model.nnnBlock.id == 3) {
-		ty = (miniRecThree.height - miniCellSize) / 2.0f + miniRecThree.y;
-		tx = (miniRecThree.width - 4 * miniCellSize) / 2.0f + miniRecThree.x;
-	}
-	else if (model.nnnBlock.id == 4) {
-		ty = (miniRecThree.height - 2 * miniCellSize) / 2.0f + miniRecThree.y;
-		tx = (miniRecThree.width - 2 * miniCellSize) / 2.0f + miniRecThree.x;
-	}
-	else {
-		ty = (miniRecThree.height - 2 * miniCellSize) / 2.0f + miniRecThree.y;
-		tx = (miniRecThree.width - 3 * miniCellSize) / 2.0f + miniRecThree.x;
-	}
-	for (Position tile : tiles) {
-		DrawRectangle(tx + tile.x * miniCellSize, ty + tile.y * miniCellSize, miniCellSize, miniCellSize, WHITE);
-	}
 }
 
 void View::drawLevel(GameModel& model) {
 	Rectangle border = getGameBorderRect();
-	float levelLeft = border.x + border.width;
-	float levelTop = border.y + border.height * 0.05f;
-	float levelWidth = border.x * 0.8f;
-	float levelHeight = border.height * 0.04f;
 
-	Rectangle levelRec = { levelLeft, levelTop, levelWidth, levelHeight };
-	DrawRectangleRec(levelRec, GRAY);
+	float levelWidth = border.x * 0.75f;
+	float levelHeight = border.height * 0.1f;
+	Rectangle levelRec = { border.x + border.width, border.y + (border.height - border.height * 0.35f), levelWidth, levelHeight };
+	
+	DrawRectangleRounded(levelRec, 0.2f, 1000, BLUE);
+	DrawRectangleRoundedLinesEx(levelRec, 0.2f, 1000, borderThickness, BLACK);
 
-	std::string text = "LEVEL: " + std::to_string(model.level);
-	int fontSize = 40;
-	float textWidth = MeasureText(text.c_str(), fontSize);
-	float textX = (levelRec.width - textWidth) / 2.0f + levelRec.x;
+	std::string levelTxt = "Level: " + std::to_string(model.level);
+	float fontSize = 45;
+	float textX = levelRec.x + levelRec.width * 0.1f;
 	float textY = (levelRec.height - fontSize) / 2.0f + levelRec.y;
-	DrawText(text.c_str(), textX, textY, fontSize, BLACK);
+	DrawText(levelTxt.c_str(), textX, textY, fontSize, BLACK);
 }
 
 void View::drawScore(GameModel& model) {
-	int fontSize = 40;
 	Rectangle border = getGameBorderRect();
-	float scoreLeft = border.x + border.width;
-	float scoreTop = border.y + border.height * 0.7f;
-	float scoreWidth = border.x * 0.8f;
-	float scoreHeight = fontSize * 2.5f;
 
-	Rectangle scoreRec = { scoreLeft, scoreTop, scoreWidth, scoreHeight };
-	DrawRectangleRec(scoreRec, GRAY);
+	float scoreWidth = border.x * 0.75f;
+	float scoreHeight = border.height * 0.2f;
+	Rectangle scoreRec = {border.x + border.width, border.y + (border.height - scoreHeight), scoreWidth, scoreHeight};
 
-	std::string text = "SCORE:";
-	float textWidth = MeasureText(text.c_str(), fontSize);
-	float textX = (scoreRec.width - textWidth) / 2.0f + scoreRec.x;
-	float textY = fontSize / 4.0f + scoreRec.y;
-	DrawText(text.c_str(), textX, textY, fontSize, BLACK);
+	DrawRectangleRounded(scoreRec, 0.1f, 1000, BLUE);
+	DrawRectangleRoundedLinesEx(scoreRec, 0.1f, 1000, borderThickness, BLACK);
 
-	text = std::to_string(model.score);
-	textWidth = MeasureText(text.c_str(), fontSize);
-	textX = (scoreRec.width - textWidth) / 2.0f + scoreRec.x;
-	textY = fontSize / 4.0f + fontSize * 1.25f + scoreRec.y;
-	DrawText(text.c_str(), textX, textY, fontSize, BLACK);
+	std::string scoreTxt = "Score:";
+	float fontSize = 45;
+	float textX = scoreRec.x + scoreRec.width * 0.1f;
+	float textY = (scoreRec.height - fontSize) / 4.0f + scoreRec.y;
+	DrawText(scoreTxt.c_str(), textX, textY, fontSize, BLACK);
+
+	std::string scoreValue = std::to_string(model.score);
+	std::string scoreValueText = "";
+	for (int i = 0; i < (8 - scoreValue.length()); i++) {
+		scoreValueText += "0";
+	}
+	scoreValueText += scoreValue;
+	textY = 3.0f *(scoreRec.height - fontSize) / 4.0f + scoreRec.y;
+	DrawText(scoreValueText.c_str(), textX, textY, fontSize, BLACK);
+}
+
+void View::drawNextBlocks(GameModel& model) {
+	Rectangle border = getGameBorderRect();
+
+	float nRecDim = border.x / 2.0f;
+	Rectangle nRec = { border.x + border.width, border.y, nRecDim, nRecDim };
+	drawBlockPreview(nRec, model.nextBlock);
+
+	float smallRecDim = nRecDim * 0.75f;
+	Rectangle nnRec = { nRec.x, nRec.y + nRec.height, smallRecDim, smallRecDim };
+	drawBlockPreview(nnRec, model.nnBlock);
+
+	Rectangle nnnRec = { nRec.x, nnRec.y + nnRec.height, smallRecDim, smallRecDim };
+	drawBlockPreview(nnnRec, model.nnnBlock);
+}
+
+void View::drawHeldBlock(GameModel& model) {
+	Rectangle border = getGameBorderRect();
+	float heldRecDim = border.height / 5.0f;
+	Rectangle heldRec = {border.x - heldRecDim, border.y, heldRecDim, heldRecDim};
+	if (model.held != std::nullopt) {
+		drawBlockPreview(heldRec, model.held.value());
+	}
+	else {
+		DrawRectangleRounded(heldRec, 0.1f, 1000, GRAY);
+		DrawRectangleRoundedLinesEx(heldRec, 0.1f, 1000, borderThickness, BLACK);
+	}
+}
+
+void View::drawBlockPreview(Rectangle rec, Block block) {
+	DrawRectangleRounded(rec, 0.1f, 1000, GRAY);
+	DrawRectangleRoundedLinesEx(rec, 0.1f, 1000, borderThickness, BLACK);
+	std::vector<Position> tiles = block.cells[3];
+	
+	float tileX = 0;
+	float tileY = 0;
+
+	switch (block.id) {
+		case 3:
+			tileX = (rec.width - 4 * miniCellSize) / 2.0f + rec.x;
+			tileY = (rec.height - 3 * miniCellSize) / 2.0f + rec.y;
+			break;
+		case 4:
+			tileX = (rec.width - 2 * miniCellSize) / 2.0f + rec.x;
+			tileY = (rec.height - 2 * miniCellSize) / 2.0f + rec.y;
+			break;
+		default:
+			tileX = (rec.width - 3 * miniCellSize) / 2.0f + rec.x;
+			tileY = (rec.height - 2 * miniCellSize) / 2.0f + rec.y;
+			break;
+	}
+
+	for (Position tile : tiles) {
+		DrawRectangle(tileX + tile.x * miniCellSize, tileY + tile.y * miniCellSize, miniCellSize, miniCellSize, blockColours[block.id]);
+	}
+}
+
+void View::drawLinesTillNextLevel(GameModel& model) {
+	Rectangle border = getGameBorderRect();
+	float barRecWidth = border.x / 8.0f;
+	float barRecHeight = border.height * 0.8f;
+	Rectangle barRec = { border.x - barRecWidth, border.y + (border.height - barRecHeight), barRecWidth, barRecHeight };
+
+	DrawRectangleRounded(barRec, 0.5f, 1000, BLUE);
+	DrawRectangleRoundedLinesEx(barRec, 0.5f, 1000, borderThickness, BLACK);
 }
 
 Rectangle View::getCellRect(int x, int y) {
