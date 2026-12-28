@@ -14,6 +14,8 @@ void Controller::handleInput(GameModel& model) {
 	if (IsKeyPressed(KEY_SPACE)) {
 		model.dropBlock();
 	}
+
+	// Holding controls
 	if (IsKeyPressed(KEY_UP)) {
 		model.hold();
 	}
@@ -26,6 +28,7 @@ void Controller::handleInput(GameModel& model) {
 		model.rotateBlockRight();
 	}
 
+	// Game reset control
 	if (IsKeyPressed(KEY_R)) {
 		model.resetGame();
 	}
