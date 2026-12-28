@@ -175,6 +175,12 @@ void View::drawLinesTillNextLevel(GameModel& model) {
 	DrawRectangleRounded(linesBar, 0.5f, 1000, GREEN);
 
 	DrawRectangleRoundedLinesEx(barRec, 0.5f, 1000, borderThickness, BLACK);
+
+	for (int i = 1; i < 10; i++) {
+		Vector2 leftPoint = { barRec.x, barRec.y + i * barRec.height / 10.0f };
+		Vector2 rightPoint = { barRec.x + barRec.width, barRec.y + i * barRec.height / 10.0f };
+		DrawLineEx(leftPoint, rightPoint, borderThickness, BLACK);
+	}
 }
 
 Rectangle View::getCellRect(int x, int y) {
