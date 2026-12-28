@@ -19,7 +19,7 @@ class GameModel {
 		Block nnBlock;
 		Block nnnBlock;
 
-		std::optional<Block> hold = std::nullopt;
+		std::optional<Block> held = std::nullopt;
 
 		std::vector<Block> blocks = { LBlock(), JBlock(), IBlock(), OBlock(), SBlock(), TBlock(), ZBlock() };
 
@@ -47,6 +47,8 @@ class GameModel {
 
 		void rotateBlockLeft();
 		void rotateBlockRight();
+
+		void hold();
 
 		bool isBlockOutOfBounds();
 

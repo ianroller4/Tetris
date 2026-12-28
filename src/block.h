@@ -19,4 +19,6 @@ class Block {
 
 		void rotateLeft();
 		void rotateRight();
+
+		void resetOffset();
 };

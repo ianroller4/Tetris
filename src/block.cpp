@@ -36,3 +36,20 @@ void Block::rotateRight() {
 		rotationState = 3;
 	}
 }
+
+void Block::resetOffset() {
+	switch (this->id) {
+		case 3:
+			this->xOffset = 3;
+			this->yOffset = -1;
+			break;
+		case 4:
+			this->xOffset = 4;
+			this->yOffset = 0;
+			break;
+		default:
+			this->xOffset = 3;
+			this->yOffset = 0;
+			break;
+	}
+}

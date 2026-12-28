@@ -17,7 +17,7 @@ void GameModel::resetGame() {
 	level = 1;
 	score = 0;
 	linesCleared = 0;
-	hold = std::nullopt;
+	held = std::nullopt;
 	initBoardData();
 }
 
@@ -93,6 +93,27 @@ void GameModel::rotateBlockRight() {
 			rotateBlockLeft();
 		}
 	}
+}
+
+void GameModel::hold() {
+	if (held == std::nullopt) {
+		held = block;
+		block = nextBlock;
+		if (isBlockColliding()) {
+			gameState = GameState::LOST;
+		}
+		nextBlock = nnBlock;
+		nnBlock = nnnBlock;
+		nnnBlock = getRandomBlock();
+		held.value().resetOffset();
+	}
+	else {
+		Block temp = block;
+		block = held.value();
+		held = temp;
+		held.value().resetOffset();
+	}
+	timeCounter = 0;
 }
 
 bool GameModel::isBlockOutOfBounds() {
