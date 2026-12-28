@@ -13,7 +13,7 @@ void GameModel::initBoardData() {
 
 void GameModel::resetGame() {
 	blocks = { LBlock(), JBlock(), IBlock(), OBlock(), SBlock(), TBlock(), ZBlock() };
-	gameState = GameState::PLAYING;
+	gameState = GameState::GAME_START;
 	timeCounter = 0;
 	timeCountMax = 60;
 	level = 1;
@@ -21,6 +21,15 @@ void GameModel::resetGame() {
 	linesTillNextLevel = 10;
 	held = std::nullopt;
 	initBoardData();
+}
+
+void GameModel::pauseGame() {
+	if (gameState == GameState::PAUSED) {
+		gameState = GameState::PLAYING;
+	}
+	else {
+		gameState = GameState::PAUSED;
+	}
 }
 
 Block GameModel::getRandomBlock() {

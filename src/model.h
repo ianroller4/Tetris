@@ -33,12 +33,14 @@ class GameModel {
 		int linesTillNextLevel = 10;
 
 		enum class GameState { PLAYING, LOST, PAUSED, GAME_START };
-		GameState gameState = GameState::PLAYING;
+		GameState gameState = GameState::GAME_START;
 
 		// Game Model Functions
 		void initBoardData();
 
 		void resetGame();
+
+		void pauseGame();
 
 		Block getRandomBlock();
 

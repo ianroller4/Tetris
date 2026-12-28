@@ -192,17 +192,17 @@ void View::drawGameState(GameModel& model) {
 
 	DrawRectangleRounded(gameStateRec, 0.5f, 1000, BLUE);
 	std::string statusText = "";
-	int fontSize = 50;
+	int fontSize = 40;
 
 	switch (model.gameState) {
 	case GameModel::GameState::GAME_START:
-		statusText = "Start";
+		statusText = "SPACE TO BEGIN";
 		break;
 	case GameModel::GameState::PLAYING:
 		statusText = "PLAYING";
 		break;
 	case GameModel::GameState::LOST:
-		statusText = "LOST";
+		statusText = "LOST! R TO RESET";
 		break;
 	case GameModel::GameState::PAUSED:
 		statusText = "PAUSED";
