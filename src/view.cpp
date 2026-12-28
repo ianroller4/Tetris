@@ -9,7 +9,7 @@ void View::initView() {
 }
 
 void View::draw(GameModel& model) {
-	ClearBackground(DARKGRAY);
+	ClearBackground(bgColor);
 
 	// Draw Game Board
 	drawGameBoard(model);
@@ -72,7 +72,7 @@ void View::drawLevel(GameModel& model) {
 	float levelHeight = border.height * 0.1f;
 	Rectangle levelRec = { border.x + border.width, border.y + (border.height - border.height * 0.35f), levelWidth, levelHeight };
 	
-	DrawRectangleRounded(levelRec, 0.2f, 1000, BLUE);
+	DrawRectangleRounded(levelRec, 0.2f, 1000, blockColours[0]);
 	DrawRectangleRoundedLinesEx(levelRec, 0.2f, 1000, borderThickness, BLACK);
 
 	std::string levelTxt = "Level: " + std::to_string(model.level);
@@ -89,7 +89,7 @@ void View::drawScore(GameModel& model) {
 	float scoreHeight = border.height * 0.2f;
 	Rectangle scoreRec = {border.x + border.width, border.y + (border.height - scoreHeight), scoreWidth, scoreHeight};
 
-	DrawRectangleRounded(scoreRec, 0.1f, 1000, BLUE);
+	DrawRectangleRounded(scoreRec, 0.1f, 1000, blockColours[0]);
 	DrawRectangleRoundedLinesEx(scoreRec, 0.1f, 1000, borderThickness, BLACK);
 
 	std::string scoreTxt = "Score:";
@@ -131,13 +131,13 @@ void View::drawHeldBlock(GameModel& model) {
 		drawBlockPreview(heldRec, model.held.value());
 	}
 	else {
-		DrawRectangleRounded(heldRec, 0.1f, 1000, GRAY);
+		DrawRectangleRounded(heldRec, 0.1f, 1000, blockColours[0]);
 		DrawRectangleRoundedLinesEx(heldRec, 0.1f, 1000, borderThickness, BLACK);
 	}
 }
 
 void View::drawBlockPreview(Rectangle rec, Block block) {
-	DrawRectangleRounded(rec, 0.1f, 1000, GRAY);
+	DrawRectangleRounded(rec, 0.1f, 1000, blockColours[0]);
 	DrawRectangleRoundedLinesEx(rec, 0.1f, 1000, borderThickness, BLACK);
 	std::vector<Position> tiles = block.cells[3];
 	
@@ -171,7 +171,7 @@ void View::drawLinesTillNextLevel(GameModel& model) {
 	float barRecHeight = border.height * 0.8f;
 	Rectangle barRec = { border.x - barRecWidth, border.y + (border.height - barRecHeight), barRecWidth, barRecHeight };
 
-	DrawRectangleRounded(barRec, 0.5f, 1000, BLUE);
+	DrawRectangleRounded(barRec, 0.5f, 1000, blockColours[0]);
 
 	float linesBarHeight = barRec.height - model.linesTillNextLevel * barRec.height / 10.0f;
 	Rectangle linesBar = { barRec.x, barRec.y + (barRec.height - linesBarHeight), barRec.width, linesBarHeight };
@@ -190,7 +190,7 @@ void View::drawGameState(GameModel& model) {
 	Rectangle border = getGameBorderRect();
 	Rectangle gameStateRec = { border.x, border.y - border.height / 10.0f, border.width, border.height / 10.0f};
 
-	DrawRectangleRounded(gameStateRec, 0.5f, 1000, BLUE);
+	DrawRectangleRounded(gameStateRec, 0.5f, 1000, blockColours[0]);
 	std::string statusText = "";
 	int fontSize = 40;
 
