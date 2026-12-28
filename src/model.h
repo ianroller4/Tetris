@@ -19,6 +19,8 @@ class GameModel {
 		Block nnBlock;
 		Block nnnBlock;
 
+		Block ghostBlock;
+
 		std::optional<Block> held = std::nullopt;
 
 		std::vector<Block> blocks = { LBlock(), JBlock(), IBlock(), OBlock(), SBlock(), TBlock(), ZBlock() };
@@ -54,10 +56,10 @@ class GameModel {
 
 	private:
 		bool isCellEmpty(int x, int y);
-		bool isBlockOutOfBounds();
+		bool isBlockOutOfBounds(Block blk);
 		bool isCellOutOfBounds(int x, int y);
 		bool isBlockOutOfBoundsLeft();
-		bool isBlockColliding();
+		bool isBlockColliding(Block blk);
 		bool isBlockCollidingLeft();
 		void LockBlock();
 		
@@ -68,4 +70,6 @@ class GameModel {
 
 		void updateScore(int numCleared);
 		void updateLevel(int numCleared);
+
+		void updateGhostBlock();
 };

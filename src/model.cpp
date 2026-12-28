@@ -7,6 +7,8 @@ void GameModel::initBoardData() {
 	nextBlock = getRandomBlock();
 	nnBlock = getRandomBlock();
 	nnnBlock = getRandomBlock();
+
+	ghostBlock = block;
 }
 
 void GameModel::resetGame() {
@@ -34,7 +36,7 @@ Block GameModel::getRandomBlock() {
 void GameModel::moveBlockLeft() {
 	if (gameState == GameState::PLAYING) {
 		block.move(-1, 0);
-		if (isBlockOutOfBounds() || isBlockColliding()) {
+		if (isBlockOutOfBounds(block) || isBlockColliding(block)) {
 			block.move(1, 0);
 		}
 	}
@@ -43,7 +45,7 @@ void GameModel::moveBlockLeft() {
 void GameModel::moveBlockRight() {
 	if (gameState == GameState::PLAYING) {
 		block.move(1, 0);
-		if (isBlockOutOfBounds() || isBlockColliding()) {
+		if (isBlockOutOfBounds(block) || isBlockColliding(block)) {
 			block.move(-1, 0);
 		}
 	}
@@ -52,7 +54,7 @@ void GameModel::moveBlockRight() {
 void GameModel::moveBlockDown() {
 	if (gameState == GameState::PLAYING) {
 		block.move(0, 1);
-		if (isBlockOutOfBounds() || isBlockColliding()) {
+		if (isBlockOutOfBounds(block) || isBlockColliding(block)) {
 			block.move(0, -1);
 			LockBlock();
 		}
@@ -63,7 +65,7 @@ void GameModel::dropBlock() {
 	if (gameState == GameState::PLAYING) {
 		while (true) {
 			block.move(0, 1);
-			if (isBlockOutOfBounds() || isBlockColliding()) {
+			if (isBlockOutOfBounds(block) || isBlockColliding(block)) {
 				block.move(0, -1);
 				break;
 			}
@@ -77,7 +79,7 @@ void GameModel::rotateBlockLeft() {
 		block.rotateLeft();
 		// Right now if colliding it just prevents the rotation
 		// ADD KICKING
-		if (isBlockOutOfBounds() || isBlockColliding()) {
+		if (isBlockOutOfBounds(block) || isBlockColliding(block)) {
 			rotateBlockRight();
 		}
 	}
@@ -89,7 +91,7 @@ void GameModel::rotateBlockRight() {
 
 		// Right now if colliding it just prevents the rotation
 		// ADD KICKING
-		if (isBlockOutOfBounds() || isBlockColliding()) {
+		if (isBlockOutOfBounds(block) || isBlockColliding(block)) {
 			rotateBlockLeft();
 		}
 	}
@@ -99,7 +101,10 @@ void GameModel::hold() {
 	if (held == std::nullopt) {
 		held = block;
 		block = nextBlock;
-		if (isBlockColliding()) {
+		held.value().rotationState = 3;
+		block.rotationState = 3;
+		ghostBlock = block;
+		if (isBlockColliding(block)) {
 			gameState = GameState::LOST;
 		}
 		nextBlock = nnBlock;
@@ -110,14 +115,17 @@ void GameModel::hold() {
 	else {
 		Block temp = block;
 		block = held.value();
+		ghostBlock = block;
 		held = temp;
 		held.value().resetOffset();
+		held.value().rotationState = 3;
+		block.rotationState = 3;
 	}
 	timeCounter = 0;
 }
 
-bool GameModel::isBlockOutOfBounds() {
-	std::vector<Position> tiles = block.getCellPositions();
+bool GameModel::isBlockOutOfBounds(Block blk) {
+	std::vector<Position> tiles = blk.getCellPositions();
 
 	for (Position tile : tiles) {
 		if (isCellOutOfBounds(tile.x, tile.y)) {
@@ -160,11 +168,26 @@ void GameModel::progressiveDown() {
 			timeCounter = 0;
 			moveBlockDown();
 		}
+		updateGhostBlock();
 	}
 }
 
-bool GameModel::isBlockColliding() {
-	std::vector<Position> tiles = block.getCellPositions();
+void GameModel::updateGhostBlock() {
+	ghostBlock.xOffset = block.xOffset;
+	ghostBlock.yOffset = block.yOffset;
+	ghostBlock.rotationState = block.rotationState;
+
+	while (true) {
+		ghostBlock.move(0, 1);
+		if (isBlockOutOfBounds(ghostBlock) || isBlockColliding(ghostBlock)) {
+			ghostBlock.move(0, -1);
+			break;
+		}
+	}
+}
+
+bool GameModel::isBlockColliding(Block blk) {
+	std::vector<Position> tiles = blk.getCellPositions();
 	for (Position tile : tiles) {
 		if (!isCellEmpty(tile.x, tile.y)) {
 			return true;
@@ -189,7 +212,8 @@ void GameModel::LockBlock() {
 			gameBoard[tile.x][tile.y] = block.id;
 		}
 		block = nextBlock;
-		if (isBlockColliding()) {
+		ghostBlock = block;
+		if (isBlockColliding(block)) {
 			gameState = GameState::LOST;
 		}
 		nextBlock = nnBlock;

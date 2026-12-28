@@ -16,6 +16,7 @@ void View::draw(GameModel& model) {
 	drawGameBoardBorder();
 	
 	drawCurrentBlock(model.block);
+	drawGhostBlock(model.ghostBlock);
 
 	drawGameLines(model);
 
@@ -56,7 +57,11 @@ void View::drawCurrentBlock(Block block) {
 }
 
 void View::drawGhostBlock(Block block) {
-
+	
+	std::vector<Position> tiles = block.getCellPositions();
+	for (Position tile : tiles) {
+		DrawRectangleRec(getCellRect(tile.x, tile.y), blockColours[block.id]);
+	}
 }
 
 void View::drawLevel(GameModel& model) {
