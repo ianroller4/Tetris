@@ -15,7 +15,7 @@ public:
 	float top = 0.0f;
 	float left = 0.0f;
 
-	float borderThickness = 10;
+	float borderThickness = 5;
 
 	Color bgColor = { 4, 0, 50, 255 };
 

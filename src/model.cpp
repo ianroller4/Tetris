@@ -206,11 +206,11 @@ bool GameModel::isBlockColliding(Block blk) {
 }
 
 bool GameModel::isBlockCollidingLeft() {
-	std::vector<Position> tiles = block.getCellPositions();
+	//std::vector<Position> tiles = block.getCellPositions();
 
-	for (Position tile : tiles) {
+	//for (Position tile : tiles) {
 
-	}
+	//}
 	return false;
 }
 

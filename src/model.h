@@ -5,6 +5,8 @@
 #include "blocks.h"
 #include <optional>
 #include <algorithm>
+#include <cstdlib>
+#include <ctime>
 
 class GameModel {
 	public:

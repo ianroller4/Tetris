@@ -76,7 +76,7 @@ void View::drawLevel(GameModel& model) {
 	DrawRectangleRoundedLinesEx(levelRec, 0.2f, 1000, borderThickness, BLACK);
 
 	std::string levelTxt = "Level: " + std::to_string(model.level);
-	float fontSize = 45;
+	float fontSize = 20;
 	float textX = levelRec.x + levelRec.width * 0.1f;
 	float textY = (levelRec.height - fontSize) / 2.0f + levelRec.y;
 	DrawText(levelTxt.c_str(), textX, textY, fontSize, BLACK);
@@ -93,7 +93,7 @@ void View::drawScore(GameModel& model) {
 	DrawRectangleRoundedLinesEx(scoreRec, 0.1f, 1000, borderThickness, BLACK);
 
 	std::string scoreTxt = "Score:";
-	float fontSize = 45;
+	float fontSize = 20;
 	float textX = scoreRec.x + scoreRec.width * 0.1f;
 	float textY = (scoreRec.height - fontSize) / 4.0f + scoreRec.y;
 	DrawText(scoreTxt.c_str(), textX, textY, fontSize, BLACK);
@@ -192,7 +192,7 @@ void View::drawGameState(GameModel& model) {
 
 	DrawRectangleRounded(gameStateRec, 0.5f, 1000, blockColours[0]);
 	std::string statusText = "";
-	int fontSize = 40;
+	int fontSize = 20;
 
 	switch (model.gameState) {
 	case GameModel::GameState::GAME_START:
@@ -225,9 +225,9 @@ Rectangle View::getGameBorderRect() {
 }
 
 int View::windowW() {
-	return 1200;
+	return 600;
 }
 
 int View::windowH() {
-	return 1200;
+	return 600;
 }
